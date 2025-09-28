@@ -80,7 +80,7 @@ object HomeScreen {
                     start = {
 
                         Text(
-                            modifier = Modifier,
+                            modifier = Modifier.testTag("tagOfTitle"),
                             textAlign = TextAlign.Center,
                             text = "FootBall Roster",
                             color = color.textWhite
@@ -118,6 +118,7 @@ object HomeScreen {
 
 
                     BottomSheetScaffold(
+                        modifier = Modifier.testTag("bottomSheet"),
                         scaffoldState = sheetState,
                         sheetPeekHeight = 0.dp,
                         sheetDragHandle = null,

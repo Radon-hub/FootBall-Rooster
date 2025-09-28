@@ -20,6 +20,16 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    packaging {
+        resources {
+            // pick first occurrence or merge them
+            excludes += "META-INF/LICENSE.md"
+            excludes += "META-INF/NOTICE.md"
+            excludes += "META-INF/LICENSE-notice.md"
+            // optional: exclude other duplicate files if needed
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -90,6 +100,11 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockito.core)
     testImplementation(libs.mockito.kotlin)
+
+
+    // MockK (recommended for Kotlin)
+    testImplementation("io.mockk:mockk:1.13.13")
+    androidTestImplementation("io.mockk:mockk-android:1.13.13")
 
     testImplementation(libs.koin.test)
     testImplementation(libs.koin.test.junit)

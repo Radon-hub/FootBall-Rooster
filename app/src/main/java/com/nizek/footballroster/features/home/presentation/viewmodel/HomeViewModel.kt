@@ -27,7 +27,6 @@ class HomeViewModel(
     private val getPlayerIsFollowedUseCase: GetPlayerIsFollowedUseCase,
     private val setPlayerFollowUseCase: SetPlayerFollowUseCase,
     private val setPlayerUnFollowUseCase: SetPlayerUnFollowUseCase,
-//    private val followRepository: FollowRepository,
     private val getPlayersListSortedUseCase: GetPlayersListSortedUseCase,
 ): ViewModel() {
 
