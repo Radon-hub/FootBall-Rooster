@@ -26,11 +26,16 @@ fun extractMessage(text: String?): MetaResponse? {
 
 //TODO : wrote for Mock data
 suspend inline fun <reified X> safeApiCall(json: String): DataHolder<X> {
-    val res = Json.decodeFromString<X>(json)
-    return DataHolder.Success(res, null)
+    try {
+        val res = Json.decodeFromString<X>(json)
+        return DataHolder.Success(res, null)
+    }catch (e: Exception){
+        return DataHolder.Error(1, MetaEntity("Json could not be parsed | $e"))
+    }
+
 }
 
-
+//TODO : This is the exact function for api calls
 suspend inline fun <reified X> safeApiCall(crossinline call: suspend () -> HttpResponse): DataHolder<X> {
     val result = try {
         val response = call.invoke()

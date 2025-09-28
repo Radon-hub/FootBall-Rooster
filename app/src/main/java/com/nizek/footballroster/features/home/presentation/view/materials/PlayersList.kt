@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -55,11 +57,8 @@ internal object PlayersList {
     @Composable
     fun Create(modifier: Modifier = Modifier, uiState: UIState, listOfPlayer:List<PlayerEntity>, onClickOnItem:(PlayerEntity) -> Unit, onLoadMore: () -> Unit = {}) {
 
-        val context = LocalContext.current
         val bottomPadding = BottomPaddingValue.current
-
         val listState = rememberLazyListState()
-        val scope = rememberCoroutineScope()
 
         LaunchedEffect(listState) {
             snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
@@ -82,29 +81,21 @@ internal object PlayersList {
                 .testTag("lazyList")
         ) {
 
-            items(listOfPlayer.size) { index ->
-                val item = listOfPlayer[index]
+            itemsIndexed(listOfPlayer, key = { index,item -> item.name + item.hashCode() }) { index,item ->
                 Item(
                     modifier = Modifier
                         .testTag("originTagIndex$index"),
                     model = item,
                     onItemClick = {
-
                         onClickOnItem(item)
-//                        viewModel.onEvent(HomeEvents.OnItemClick(item))
-//
-//                        scope.launch {
-//                            viewModel.onEvent(HomeEvents.OnShowSheet)
-//                        }
-
                     }
                 )
             }
+
             state(state = uiState)
 
 
         }
-
 
 
 

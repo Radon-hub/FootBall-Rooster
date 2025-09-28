@@ -11,7 +11,6 @@ import com.nizek.footballroster.features.home.domain.model.PaginationEntity
 import com.nizek.footballroster.features.home.domain.model.PlayerEntity
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayerIsFollowedUseCase
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListSortedUseCase
-import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerFollowUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerUnFollowUseCase
 import com.nizek.footballroster.features.home.presentation.intent.HomeEvents
@@ -23,7 +22,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val getPlayersListUseCase: GetPlayersListUseCase,
     private val getPlayerIsFollowedUseCase: GetPlayerIsFollowedUseCase,
     private val setPlayerFollowUseCase: SetPlayerFollowUseCase,
     private val setPlayerUnFollowUseCase: SetPlayerUnFollowUseCase,
@@ -31,7 +29,6 @@ class HomeViewModel(
 ): ViewModel() {
 
 
-//    private val data = MutableStateFlow<List<FakeDataEntity>?>(null)
     private val dataSorted = MutableStateFlow<List<PlayerEntity>?>(null)
 
     private val state = MutableStateFlow(HomeScreenState())
@@ -169,7 +166,6 @@ class HomeViewModel(
     }
 
     init {
-//        fetchData()
         fetchDataWithPaginationAndSort(state.value.paginationEntity.currentSort,1,20)
     }
 

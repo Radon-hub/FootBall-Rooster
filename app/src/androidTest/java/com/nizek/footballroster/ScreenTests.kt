@@ -16,11 +16,11 @@ import com.nizek.footballroster.core.di.DatabaseModule
 import com.nizek.footballroster.core.di.KoinModules
 import com.nizek.footballroster.core.di.NetworkModules
 import com.nizek.footballroster.core.network.DataHolder
+import com.nizek.footballroster.features.home.di.HomeModule
 import com.nizek.footballroster.features.home.domain.model.PlayerEntity
 import com.nizek.footballroster.features.home.domain.model.TeamEntity
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayerIsFollowedUseCase
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListSortedUseCase
-import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerFollowUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerUnFollowUseCase
 import com.nizek.footballroster.features.home.presentation.view.HomeScreen
@@ -52,12 +52,12 @@ class ScreenTests {
 
         startKoin {
             androidContext(ApplicationProvider.getApplicationContext())
-            modules(DatabaseModule, KoinModules, NetworkModules) // your real Koin modules
+            modules(DatabaseModule, HomeModule,KoinModules, NetworkModules) // your real Koin modules
             modules(
                 module {
                     viewModel {
                         viewModel = HomeViewModel(
-                            get(), get(), get(), get(), get()
+                            get(), get(), get(), get()
                         )
                         viewModel
                     }

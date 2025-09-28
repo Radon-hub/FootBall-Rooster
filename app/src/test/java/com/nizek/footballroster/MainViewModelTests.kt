@@ -6,7 +6,6 @@ import com.nizek.footballroster.features.home.domain.model.PlayerEntity
 import com.nizek.footballroster.features.home.domain.model.TeamEntity
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayerIsFollowedUseCase
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListSortedUseCase
-import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerFollowUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerUnFollowUseCase
 import com.nizek.footballroster.features.home.presentation.intent.HomeEvents

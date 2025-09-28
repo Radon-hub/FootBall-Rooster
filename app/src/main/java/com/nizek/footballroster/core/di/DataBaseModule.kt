@@ -3,9 +3,7 @@ package com.nizek.footballroster.core.di
 import androidx.room.Room
 import com.nizek.footballroster.core.local.AppDatabase
 import com.nizek.footballroster.features.home.data.local.repository.FollowRepository
-import com.nizek.footballroster.features.home.data.remote.repository.HomeRepository
 import com.nizek.footballroster.features.home.domain.usecase.GetPlayerIsFollowedUseCase
-import com.nizek.footballroster.features.home.domain.usecase.GetPlayersListUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerFollowUseCase
 import com.nizek.footballroster.features.home.domain.usecase.SetPlayerUnFollowUseCase
 import org.koin.android.ext.koin.androidContext

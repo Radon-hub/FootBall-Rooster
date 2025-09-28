@@ -6,6 +6,5 @@ import com.nizek.footballroster.features.home.domain.model.FakeDataEntity
 import com.nizek.footballroster.features.home.domain.model.PlayerEntity
 
 interface HomeRepository {
-    suspend fun getPlayersList(): DataHolder<List<FakeDataEntity>>
     suspend fun getPlayersPage(sortType: SortType, page: Int, pageSize: Int): DataHolder<List<PlayerEntity>>
 }
